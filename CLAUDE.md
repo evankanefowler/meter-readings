@@ -30,4 +30,14 @@ A small app that stores utility meter readings in Postgres and flags anomalies
 
 ## Commands
 - Activate: `source .venv/bin/activate`
+- Create schema: `psql -d meter_readings -v ON_ERROR_STOP=1 -f schema.sql`
+- Load seed: `psql -d meter_readings -v ON_ERROR_STOP=1 -f seed.sql`
+- Rebuild DB (DEV ONLY, wipes all data): `psql -d meter_readings -v ON_ERROR_STOP=1 -f reset.sql -f schema.sql -f seed.sql`
+- Inspect tables: `psql -d meter_readings -c '\d meters' -c '\d readings'`
 - (Add commands here as they're created.)
+
+## Seed anomalies (seed.sql)
+- Negative consumption: E-1001 on 2026-10-12
+- Spike: E-1002 on 2026-10-18
+- Gap: G-2001 has no readings 2026-10-20 to 10-22. The 10-23 reading covers 4 days, so spike checks
+  should use per-day consumption.
