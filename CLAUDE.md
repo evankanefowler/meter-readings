@@ -36,7 +36,6 @@ A small app that stores utility meter readings in Postgres and flags anomalies
 - Load seed: `psql -d meter_readings -v ON_ERROR_STOP=1 -f seed.sql`
 - Rebuild DB (DEV ONLY, wipes all data): `psql -d meter_readings -v ON_ERROR_STOP=1 -f reset.sql -f schema.sql -f seed.sql`
 - Inspect tables: `psql -d meter_readings -c '\d meters' -c '\d readings'`
-- Inspect tables: `psql -d meter_readings -c '\d meters' -c '\d readings'`
 - Find anomalies: `psql -d meter_readings -f anomalies.sql`
 - (Add commands here as they're created.)
 
