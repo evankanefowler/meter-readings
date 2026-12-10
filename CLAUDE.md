@@ -27,6 +27,8 @@ A small app that stores utility meter readings in Postgres and flags anomalies
 - Ask before creating files or adding dependencies I didn't ask for.
 - My servers run in my own terminals. Don't start or stop them; tell me when to test.
 - Keep this file current when the project changes.
+- Git: don't commit unless I ask. When I do, commit on a feature branch, never on main.
+- Never push or open a PR without asking first.
 
 ## Commands
 - Activate: `source .venv/bin/activate`
@@ -34,6 +36,7 @@ A small app that stores utility meter readings in Postgres and flags anomalies
 - Load seed: `psql -d meter_readings -v ON_ERROR_STOP=1 -f seed.sql`
 - Rebuild DB (DEV ONLY, wipes all data): `psql -d meter_readings -v ON_ERROR_STOP=1 -f reset.sql -f schema.sql -f seed.sql`
 - Inspect tables: `psql -d meter_readings -c '\d meters' -c '\d readings'`
+- Find anomalies: `psql -d meter_readings -f anomalies.sql`
 - (Add commands here as they're created.)
 
 ## Seed anomalies (seed.sql)
