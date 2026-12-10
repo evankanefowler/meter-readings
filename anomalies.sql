@@ -16,7 +16,7 @@ per_day AS (
     WHERE usage IS NOT NULL
 )
 SELECT
-    meter_id,
+    m.meter_number,
     reading_date,
     CASE
         WHEN usage < 0                         THEN 'negative_usage'
@@ -26,7 +26,8 @@ SELECT
     usage,
     days_elapsed
 FROM per_day
+JOIN meters AS m ON m.id = per_day.meter_id
 WHERE usage < 0
    OR days_elapsed > 1
    OR usage_per_day > 3 * avg_per_day
-ORDER BY meter_id, reading_date;
+ORDER BY m.meter_number, reading_date;
