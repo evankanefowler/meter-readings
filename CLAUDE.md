@@ -31,10 +31,12 @@ A small app that stores utility meter readings in Postgres and flags anomalies
 - Never push or open a PR without asking first.
 
 ## Commands
+- Create virtual environment: `python3 -m venv .venv`
 - Activate: `source .venv/bin/activate`
 - Install dependencies: `pip install -r requirements-dev.txt`
 - Run API: `uvicorn main:app --reload` (then http://127.0.0.1:8000/anomalies)
 - Run tests (needs the seeded database): `pytest`
+- Create database: `createdb meter_readings`
 - Create schema: `psql -d meter_readings -v ON_ERROR_STOP=1 -f schema.sql`
 - Load seed: `psql -d meter_readings -v ON_ERROR_STOP=1 -f seed.sql`
 - Rebuild DB (DEV ONLY, wipes all data): `psql -d meter_readings -v ON_ERROR_STOP=1 -f reset.sql -f schema.sql -f seed.sql`
