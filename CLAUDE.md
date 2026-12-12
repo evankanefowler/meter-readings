@@ -14,6 +14,8 @@ A small app that stores utility meter readings in Postgres and flags anomalies
 - `meters`: one row per meter (unique meter number, location, type: electric or gas).
 - `readings`: cumulative register readings, one per meter per date, linked to meters
   by a foreign key. Consumption is derived (reading minus previous reading), never stored.
+- `daily_usage` (view, views.sql): per-reading usage, days_elapsed, usage_per_day and the meter's
+  avg_per_day. First reading per meter excluded. Used by anomalies.sql and GET /usage.
 
 ## Data rules
 - Tables enforce correctness with constraints: foreign keys, NOT NULL, UNIQUE, CHECK.
@@ -34,12 +36,13 @@ A small app that stores utility meter readings in Postgres and flags anomalies
 - Create virtual environment: `python3 -m venv .venv`
 - Activate: `source .venv/bin/activate`
 - Install dependencies: `pip install -r requirements-dev.txt`
-- Run API: `uvicorn main:app --reload` (then http://127.0.0.1:8000/anomalies)
+- Run API: `uvicorn main:app --reload` (then http://127.0.0.1:8000/anomalies or /usage?meter=E-1002)
 - Run tests (needs the seeded database): `pytest`
 - Create database: `createdb meter_readings`
 - Create schema: `psql -d meter_readings -v ON_ERROR_STOP=1 -f schema.sql`
+- Create views: `psql -d meter_readings -v ON_ERROR_STOP=1 -f views.sql`
 - Load seed: `psql -d meter_readings -v ON_ERROR_STOP=1 -f seed.sql`
-- Rebuild DB (DEV ONLY, wipes all data): `psql -d meter_readings -v ON_ERROR_STOP=1 -f reset.sql -f schema.sql -f seed.sql`
+- Rebuild DB (DEV ONLY, wipes all data): `psql -d meter_readings -v ON_ERROR_STOP=1 -f reset.sql -f schema.sql -f views.sql -f seed.sql`
 - Inspect tables: `psql -d meter_readings -c '\d meters' -c '\d readings'`
 - Find anomalies: `psql -d meter_readings -f anomalies.sql`
 - (Add commands here as they're created.)
