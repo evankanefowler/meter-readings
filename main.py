@@ -1,5 +1,6 @@
 from pathlib import Path
 
+from fastapi.middleware.cors import CORSMiddleware
 import psycopg
 from fastapi import FastAPI
 from psycopg.rows import dict_row
@@ -8,6 +9,11 @@ ANOMALIES_SQL = (Path(__file__).parent / "anomalies.sql").read_text(encoding="ut
 
 app = FastAPI(title="Meter Readings")
 
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://localhost:5173"],
+    allow_methods=["GET"],
+)
 
 # No return annotation on purpose: with "-> dict", FastAPI sends usage as a string ("-3.000").
 @app.get("/anomalies")
