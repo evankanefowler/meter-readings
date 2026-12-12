@@ -24,11 +24,12 @@ Each reading gets at most one type, checked in the order above.
 
 You need Python 3 and a running local PostgreSQL server that your user can connect to without a password prompt. Run everything from the repo root.
 
-1. Create the database, then load the schema and seed data:
+1. Create the database, then load the schema, views and seed data:
 
    ```sh
    createdb meter_readings
    psql -d meter_readings -v ON_ERROR_STOP=1 -f schema.sql
+   psql -d meter_readings -v ON_ERROR_STOP=1 -f views.sql
    psql -d meter_readings -v ON_ERROR_STOP=1 -f seed.sql
    ```
 
@@ -61,7 +62,7 @@ psql -d meter_readings -f anomalies.sql
 To start over with a fresh database (development only, **wipes all data**):
 
 ```sh
-psql -d meter_readings -v ON_ERROR_STOP=1 -f reset.sql -f schema.sql -f seed.sql
+psql -d meter_readings -v ON_ERROR_STOP=1 -f reset.sql -f schema.sql -f views.sql -f seed.sql
 ```
 
 ## Example output

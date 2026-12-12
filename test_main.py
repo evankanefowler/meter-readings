@@ -26,3 +26,19 @@ def test_anomalies_match_seed_data():
         for a in body["anomalies"]
     ]
     assert rows == EXPECTED
+
+
+def test_usage_e1002_row_count():
+    # E-1002 has 30 readings; the first has no previous reading, so 29 usage rows.
+    response = client.get("/usage", params={"meter": "E-1002"})
+
+    assert response.status_code == 200
+    body = response.json()
+    assert body["count"] == 29
+    assert len(body["usage"]) == 29
+
+
+def test_usage_unknown_meter_404():
+    response = client.get("/usage", params={"meter": "NOPE"})
+
+    assert response.status_code == 404
