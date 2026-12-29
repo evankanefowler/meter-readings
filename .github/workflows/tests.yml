@@ -1,0 +1,57 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  api:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres # throwaway, CI-only
+          POSTGRES_DB: meter_readings
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      # Standard libpq variables, read by both psql and psycopg (main.py only sets dbname).
+      PGHOST: localhost
+      PGPORT: "5432"
+      PGUSER: postgres
+      PGPASSWORD: postgres
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.15"
+      - run: pip install -r requirements-dev.txt
+      - name: Load schema, views and seed data
+        run: |
+          psql -d meter_readings -v ON_ERROR_STOP=1 -f schema.sql
+          psql -d meter_readings -v ON_ERROR_STOP=1 -f views.sql
+          psql -d meter_readings -v ON_ERROR_STOP=1 -f seed.sql
+      - run: pytest -v
+
+  frontend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "26"
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run build

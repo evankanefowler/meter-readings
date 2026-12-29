@@ -8,6 +8,7 @@ A small app that stores utility meter readings in Postgres and flags anomalies
 - Python 3 in a virtual environment (.venv)
 - FastAPI for the API, psycopg 3 for Postgres (database: meter_readings)
 - pytest for tests
+- CI: .github/workflows/tests.yml runs on push/PR to main (API tests against a Postgres service; frontend lint and build)
 - Don't add other packages unless I ask.
 
 ## Data model
