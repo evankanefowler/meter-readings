@@ -1,5 +1,7 @@
 # Meter Readings
 
+[![Tests](https://github.com/evankanefowler/meter-readings/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/evankanefowler/meter-readings/actions/workflows/tests.yml)
+
 A small app that stores cumulative utility meter readings in Postgres and flags anomalies in them. It is a learning project, and it runs on made-up seed data for three meters.
 
 ![The web app in dark mode: an anomalies table with coloured badges for negative usage, a usage spike and a gap in readings, above a usage-per-day bar chart for meter E-1002 with the 18 October spike highlighted in orange.](docs/screenshot.png)
@@ -182,5 +184,4 @@ Errors:
 
 - Compare spikes with a median instead of an average. A spike raises the average it is compared with, which makes it harder to detect.
 - Consider returning all matching types per reading. A real spike right after a gap is currently labelled only as a `gap`, because the SQL `CASE` stops at the first match.
-- Run the tests in CI with a Postgres service.
 - Load the meter list from the API instead of hard-coding it. The web app's dropdown currently lists E-1001, E-1002 and G-2001 in the code, and the API has no endpoint for listing meters yet.
